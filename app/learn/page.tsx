@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useMemo, useState } from "react";
+import TutorSection from "./TutorSection";
 
 const G = 6.6743e-11;
 
@@ -479,11 +480,24 @@ export default function LearnPage() {
                   Cambia las masas o la distancia para comprobar
                   cómo varía la intensidad de la atracción.
                 </p>
+
+                
               </div>
             </div>
           </div>
 
         </div>
+
+        <TutorSection
+          context={{
+            mass1: mass1,
+            mass2: mass2,
+            distance: distance,
+            force: gravityForce,
+            forceRatio: forceRatio,
+          }}
+        />
+        
       </section>
 {/* ======================================================
   6. CONCLUSIONES Y APRENDIZAJE
