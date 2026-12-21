@@ -184,16 +184,10 @@ function OrbitPreview({ type, color }: OrbitPreviewProps) {
 export default function SolutionsPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#070B16] text-white">
-{/* =====================================================
-  4. FONDO DECORATIVO
-===================================================== */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-blue-600/10 blur-[120px]" />
-
         <div className="absolute right-0 top-[500px] h-[450px] w-[450px] rounded-full bg-violet-600/10 blur-[120px]" />
-
-        <div
-          className="absolute inset-0 opacity-[0.04]"
+        <div className="absolute inset-0 opacity-[0.04]"
           style={{
             backgroundImage:
               "linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px)",
@@ -202,15 +196,12 @@ export default function SolutionsPage() {
         />
       </div>
 {/* =====================================================
-  5. HEADER
+  4. HEADER
 ===================================================== */}
-      <header className="relative z-10 border-b border-white/10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Link
-            href="/"
-            className="flex items-center gap-3"
-          >
-            <div className="h-11 w-11 overflow-hidden rounded-xl border border-white/10 bg-white/5">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070B16]/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-10 py-1">
+          <Link href="/" className="flex items-center gap-3">
+            <div className="flex items-center justify-center overflow-hidden rounded-xl border border-blue-400/30 bg-blue-500/10">
               <Image
                 src="/gravitas.jpeg"
                 alt="Logo de Gravitas"
@@ -219,89 +210,51 @@ export default function SolutionsPage() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <span className="text-xl font-black tracking-[0.2em]">
-              GRAVITAS
+            <span className="text-xl font-bold tracking-wide">
+              GRAVI<span className="text-blue-400">TAS</span>
             </span>
           </Link>
-
           <nav className="hidden items-center gap-8 text-sm md:flex">
-            <Link
-              href="/learn"
-              className="text-slate-400 transition hover:text-white"
-            >
-              Aprende
-            </Link>
-
-            <Link
-              href="/solutions"
-              className="font-semibold text-blue-400 transition hover:text-blue-300"
-            >
-              Explora
-            </Link>
+            <Link href="/"className="text-slate-400 transition hover:text-white">Inicio</Link>
+            <Link href="/learn"  className="text-slate-400 transition hover:text-white">Aprende</Link>
+            <Link href="/solutions"className="font-semibold text-blue-400 transition hover:text-blue-300">Explora</Link>
           </nav>
-          <div className="hidden rounded-full border border-blue-400/20 bg-blue-400/10 px-4 py-2 text-xs font-medium text-blue-300 sm:block">
-            Laboratorio interactivo
-          </div>
         </div>
       </header>
 {/* =====================================================
-  6. HERO
+  5. HERO
 ===================================================== */}
-      <section className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-24">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-blue-300">
-          <span className="h-2 w-2 rounded-full bg-blue-400" />
-          El problema de los tres cuerpos
+      <section className="relative z-10 mx-auto max-w-8xl px-6 pb-16 pt-6 border-b border-white/10">
+        <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-blue-300 underline decoration-blue-400/60 underline-offset-4">
+          MÓDULO 02 · El problema de los tres cuerpos
         </div>
-        <h1 className="max-w-4xl text-5xl font-black leading-tight tracking-tight md:text-7xl">
-          Seis soluciones.
-          <br />
-          <span className="bg-gradient-to-r from-blue-400 via-violet-400 to-cyan-300 bg-clip-text text-transparent">
-            Infinitas posibilidades.
-          </span>
-        </h1>
-        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-400">
+          <h1 className="mx-auto max-w-6xl text-center text-5xl font-bold leading-tight tracking-tight md:text-7xl">
+            Seis soluciones,{" "}
+            <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+              infinitas posibilidades
+            </span>
+          </h1>
+        <p className="mx-auto mt-8 max-w-3xl  text-center text-base leading-8 text-slate-400 sm:text-lg">
           Explora algunas de las configuraciones más fascinantes
           del problema de los tres cuerpos y descubre cómo tres
           objetos pueden generar movimientos orbitales sorprendentes.
         </p>
-
-        {/* Indicadores numéricos */}
-        <div className="mt-12 flex flex-wrap gap-12">
-          <div>
-            <p className="text-4xl font-black text-white">
-              06
-            </p>
-            <p className="mt-1 text-sm text-slate-500">
-              Soluciones
-            </p>
-          </div>
-
-          <div>
-            <p className="text-4xl font-black text-white">
-              03
-            </p>
-            <p className="mt-1 text-sm text-slate-500">
-              Cuerpos
-            </p>
-          </div>
-        </div>
       </section>
 {/* =====================================================
-  7. GALERÍA DE SOLUCIONES
+  6. GALERÍA DE SOLUCIONES
 =====================================================
 Se generan automáticamente las seis tarjetas utilizando el método map(). */}
-      <section className="relative z-10 mx-auto max-w-7xl px-6 pb-28">
-
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-400">
-              Biblioteca orbital
-            </p>
-            <h2 className="mt-3 text-3xl font-bold md:text-4xl">
-              Explora las trayectorias
+      <section className="relative z-10 mx-auto max-w-7xl px-6 pb-10">
+        <div className="mb-8 mt-8 flex flex-col items-center gap-3 text-center">
+          <div className="flex items-center justify-center gap-4">
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-blue-400/50" />
+            <h2 className="flex items-center gap-2.5 text-base font-semibold uppercase tracking-[0.28em] text-slate-200">
+              <span>Explora las trayectorias</span>
             </h2>
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-blue-400/50" />
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-slate-500">
+
+          <p className=" text-base leading-relaxed text-slate-500">
             Cada solución representa una forma distinta de organizar
             el movimiento de tres cuerpos bajo la gravedad.
           </p>
@@ -349,7 +302,7 @@ Se generan automáticamente las seis tarjetas utilizando el método map(). */}
 
                   </div>
                   {/* Nombre y subtítulo */}
-                  <h3 className="text-2xl font-bold transition group-hover:text-[var(--orbit-color)]">
+                  <h3 className="text-2xl font-bold transition group-hover:text-[var(--orbit-color)] mb-6 flex items-center justify-center gap-4">
                     {solution.name}
                   </h3>
                   <p className="mt-1 text-sm font-medium text-slate-400">
@@ -390,7 +343,7 @@ Se generan automáticamente las seis tarjetas utilizando el método map(). */}
         </div>
       </section>
 {/* =====================================================
-  8. FOOTER
+  7. FOOTER
 ===================================================== */}
       <footer className="relative z-10 border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 px-6 py-7 text-xs text-slate-500 sm:flex-row sm:items-center lg:px-10">

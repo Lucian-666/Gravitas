@@ -180,7 +180,6 @@ export default function SolutionDetailClient({
 --------------------------------------------------------- */
   // Indica si la animación está reproduciéndose.
 
-
   const [timer, setTimer] = useState({
   time: 0,
   playing: true,
@@ -321,107 +320,110 @@ Se muestra cuando el usuario accede a una solución que no existe. */
 {/* =====================================================
   11.2. HEADER
 ===================================================== */}
-      <header className="relative z-10 border-b border-white/10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          {/* Logo */}
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070B16]/90 backdrop-blur-xl">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1 lg:px-10">
           <Link href="/" className="flex items-center gap-3">
-            <div className="h-11 w-11 overflow-hidden rounded-xl border border-white/10 bg-white/5">
+            <div className="flex items-center justify-center overflow-hidden rounded-xl border border-blue-400/30 bg-blue-500/10">
               <Image
                 src="/gravitas.jpeg"
-                alt="Logo de Gravitas"
+                alt="Logo Gravitas"
                 width={50}
                 height={50}
                 className="h-full w-full object-cover"
               />
             </div>
-            <span className="text-xl font-black tracking-[0.2em]">
-              GRAVITAS
+            <span className="text-xl font-bold tracking-wide">
+              GRAVI<span className="text-blue-400">TAS</span>
             </span>
           </Link>
-          <nav className="hidden items-center gap-8 text-sm md:flex">
-            <Link
-              href="/learn"
-              className="text-slate-400 transition hover:text-white"
-            >
-              Aprende
-            </Link>
-            <Link
-              href="/solutions"
-              className="font-semibold text-blue-400 transition hover:text-blue-300"
-              aria-current="page"
-            >
-              Explora
-            </Link>
-          </nav>
-          <div className="hidden rounded-full border border-blue-400/20 bg-blue-400/10 px-4 py-2 text-xs font-medium text-blue-300 sm:block">
-            Laboratorio interactivo
+          <div className="flex items-center gap-6 text-sm">
+            <Link href="/"className="text-slate-400 transition hover:text-white">Inicio</Link>
+            <Link href="/learn"  className="text-slate-400 transition hover:text-white">Aprende</Link>
+            <Link href="/solutions"className="font-semibold text-blue-400 transition hover:text-blue-300">Explora</Link>
           </div>
-        </div>
+        </nav>
       </header>
 {/* =====================================================
   11.3. CONTENIDO PRINCIPAL
 ===================================================== */}
-      <div className="relative z-10 mx-auto max-w-7xl px-6 py-12">
+      <div className="relative mx-auto max-w-8xl px-6 py-20 lg:py-6">
         <Link
           href="/solutions"
-          className="text-sm text-slate-500 transition hover:text-white"
-        >
-          ← Volver a todas las órbitas
+          className="group mb-4 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-blue-300 transition-all duration-200 hover:border-blue-400/50 hover:bg-blue-400/20 hover:text-white" >
+          <span className="transition-transform duration-200 group-hover:-translate-x-1">
+            ←
+          </span>
+          Volver a todas las órbitas
         </Link>
 {/* ===================================================
   11.4. CABECERA DE LA SOLUCIÓN
 =================================================== */}
-        <section className="mb-12 mt-10">
-          <div className="mb-5 flex flex-wrap items-center gap-3">
-            <span
-              className="rounded-full border px-3 py-1 text-xs"
-              style={{
-                color: solution.color,
-                borderColor: `${solution.color}55`,
-                backgroundColor: `${solution.color}12`,
-              }}
-            >
-              {solution.type}
-            </span>
+<section className="mx-auto mb-12 mt-0 max-w-4xl px-4">
+  <header className="flex flex-col items-center text-center">
+    <div className="mb-3 flex items-center justify-center gap-4">
+      <span className="h-px w-10 bg-gradient-to-r from-transparent to-blue-400/50" />
+      <h2 className="flex items-center gap-2.5 text-5xl font-semibold uppercase tracking-[0.28em] text-slate-200">
+        <span>{solution.name}</span>
+      </h2>
+      <span className="h-px w-10 bg-gradient-to-l from-transparent to-blue-400/50" />
+    </div>
+    <p className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-center font-mono text-base font-bold text-transparent">
+      {solution.subtitle}
+    </p>
+    <div className="mt-6 flex justify-center">
+      <div className="inline-flex flex-wrap items-center justify-center rounded-full border p-1 backdrop-blur-sm"
+        style={{
+          borderColor: `${solution.color}40`,
+          backgroundColor: `${solution.color}0d`,
+        }} >
+        <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider"
+          style={{
+            color: solution.color,
+            backgroundColor: `${solution.color}22`,
+          }} >
+          <span className="h-1.5 w-1.5 rounded-full"
+            style={{
+              backgroundColor: solution.color,
+              boxShadow: `0 0 8px ${solution.color}`,
+            }} />
+          {solution.type}
+        </span>
+        <span className="mx-1 h-4 w-px"
+          style={{ backgroundColor: `${solution.color}45` }}
+          aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium tracking-wide"
+          style={{ color: solution.color }} >
+          <span className="opacity-75">Dificultad:</span>
+          <span className="font-semibold brightness-125">{solution.difficulty}</span>
+        </span>
+      </div>
+    </div>
+  </header>
 
-            <span className="text-xs text-slate-500">
-              Dificultad: {solution.difficulty}
-            </span>
-          </div>
+  <div className="mt-7 border-t border-white/10 pt-5">
+    <p className="mx-auto max-w-3xl text-center text-base leading-7 text-slate-400">
+      {solution.description}
+    </p>
+  </div>
+</section>
 
-          <h1 className="text-5xl font-semibold tracking-tight md:text-6xl">
-            {solution.name}
-          </h1>
-
-          <p className="mt-3 text-xl text-slate-400">
-            {solution.subtitle}
-          </p>
-
-          <p className="mt-6 max-w-3xl text-base leading-7 text-slate-400">
-            {solution.description}
-          </p>
-        </section>
 {/* ===================================================
   11.5. SIMULADOR Y PANEL LATERAL
 =================================================== */}
         <section className="grid gap-6 lg:grid-cols-[1fr_320px]">
           {/* PANEL DEL SIMULADOR */}
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#101522]">
-
             {/* Cabecera del simulador */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-6 py-5">
               <div>
                 <h2 className="font-semibold">
                   Simulación orbital
                 </h2>
-
                 <p className="mt-1 text-xs text-slate-500">
                   Representación de tres cuerpos
                 </p>
               </div>
-
-              <span
-                className={`rounded-full px-3 py-1 text-xs ${
+              <span className={`rounded-full px-3 py-1 text-xs ${
                   playing
                     ? "bg-emerald-400/10 text-emerald-300"
                     : "bg-white/5 text-slate-400"
@@ -432,7 +434,6 @@ Se muestra cuando el usuario accede a una solución que no existe. */
             </div>
             {/* Área de visualización */}
             <div className="flex min-h-[380px] items-center justify-center bg-[#0B1020] p-4">
-
               <svg
                 viewBox="0 0 400 320"
                 className="w-full max-w-[650px]"
@@ -545,9 +546,7 @@ Se muestra cuando el usuario accede a una solución que no existe. */
                   {playing ? "Ⅱ Pausar" : "▶ Reproducir"}
                 </button>
 
-                <button
-                  type="button"
-                  onClick={reset}
+                <button type="button" onClick={reset}
                   className="rounded-xl border border-white/10 px-5 py-3 text-sm text-slate-300 transition hover:bg-white/5"
                 >
                   ↺ Reiniciar
@@ -644,28 +643,36 @@ Se muestra cuando el usuario accede a una solución que no existe. */
 {/* ===================================================
   11.8. EXPLICACIÓN CIENTÍFICA
 =================================================== */}
-        <section className="mt-16 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-indigo-300">
-            Entendiendo la física
-          </p>
-          <h2 className="mt-4 text-3xl font-semibold">
-            ¿Qué hace especial esta órbita?
-          </h2>
-          <p className="mt-5 leading-7 text-slate-400">
-            El problema de los tres cuerpos estudia cómo se mueven
-            tres objetos que interactúan mediante la gravedad.
-            A diferencia del problema de dos cuerpos, no existe
-            una solución analítica general que permita describir
-            cualquier configuración.
-          </p>
-          <p className="mt-4 leading-7 text-slate-400">
-            Sin embargo, existen condiciones iniciales especiales
-            que permiten obtener movimientos periódicos: después
-            de cierto tiempo, los cuerpos vuelven a repetir su
-            configuración. Las seis soluciones de esta galería
-            son ejemplos de ese comportamiento.
-          </p>
-        </section>
+<section className="relative mt-6 w-full overflow-hidden rounded-3xl border border-indigo-400/20 bg-gradient-to-br from-slate-900/90 via-slate-950/90 to-[#0e1529] p-8 shadow-[0_20px_60px_rgba(15,23,42,0.45)] md:p-10">
+  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent" />
+
+  <div className="flex flex-col gap-3 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-indigo-300">
+        Entendiendo la física
+      </p>
+      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-100 md:text-4xl">
+        ¿Qué hace especial esta órbita?
+      </h2>
+    </div>
+  </div>
+
+  <div className="mt-6 space-y-5">
+    <p className="leading-7 text-slate-300/90">
+      El problema de los tres cuerpos estudia cómo se mueven tres objetos que
+      interactúan mediante la gravedad. A diferencia del problema de dos
+      cuerpos, no existe una solución analítica general que permita describir
+      cualquier configuración.
+    </p>
+    <p className="leading-7 text-slate-300/90">
+      Sin embargo, existen condiciones iniciales especiales que permiten
+      obtener movimientos periódicos: después de cierto tiempo, los cuerpos
+      vuelven a repetir su configuración. Las seis soluciones de esta galería
+      son ejemplos de ese comportamiento.
+    </p>
+  </div>
+</section>
+
 {/* ===================================================
   11.9. NOTA TÉCNICA
 =================================================== */}
@@ -680,12 +687,16 @@ Se muestra cuando el usuario accede a una solución que no existe. */
           </p>
         </div>
         <div className="mt-12">
-          <Link
-            href="/solutions"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-5 py-3 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white"
-          >
-            ← Volver a la galería
-          </Link>
+
+        <Link
+          href="/solutions"
+          className="group mb-4 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-blue-300 transition-all duration-200 hover:border-blue-400/50 hover:bg-blue-400/20 hover:text-white" >
+          <span className="transition-transform duration-200 group-hover:-translate-x-1">
+            ←
+          </span>
+          Volver a todas las órbitas
+        </Link>
+
         </div>
       </div>
 {/* =====================================================

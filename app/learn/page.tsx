@@ -49,12 +49,23 @@ export default function LearnPage() {
   // la fuerza actual respecto a la configuración inicial.
   const forceRatio = gravityForce / initialForce;
   return (
-    <main className="min-h-screen bg-[#070B16] text-white">
+    <main className="relative min-h-screen overflow-hidden bg-[#070B16] text-white">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-blue-600/10 blur-[120px]" />
+        <div className="absolute right-0 top-[500px] h-[450px] w-[450px] rounded-full bg-violet-600/10 blur-[120px]" />
+        <div className="absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px)",
+            backgroundSize: "50px 50px",
+          }}
+        />
+      </div>
 {/* ======================================================
-  2. HEADER - BARRA DE NAVEGACIÓN
+  2. HEADER
 ====================================================== */}
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070B16]/90 backdrop-blur-xl">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-10">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1 lg:px-10">
           <Link href="/" className="flex items-center gap-3">
             <div className="flex items-center justify-center overflow-hidden rounded-xl border border-blue-400/30 bg-blue-500/10">
               <Image
@@ -70,122 +81,122 @@ export default function LearnPage() {
             </span>
           </Link>
           <div className="flex items-center gap-6 text-sm">
-            <Link
-              href="/"
-              className="text-slate-400 transition hover:text-white"
-            >
-              Inicio
-            </Link>
-            <Link
-              href="/learn"
-              className="font-semibold text-blue-400"
-            >
-              Aprende
-            </Link>
-            <Link
-              href="/solutions"
-              className="text-slate-400 transition hover:text-white"
-            >
-              Explora
-            </Link>
+            <Link href="/"className="text-slate-400 transition hover:text-white">Inicio</Link>
+            <Link href="/learn" className="font-semibold text-blue-400">Aprende</Link>
+            <Link href="/solutions"className="text-slate-400 transition hover:text-white">Explora</Link>
           </div>
         </nav>
       </header>
 {/* ======================================================
-  3. HERO - PRESENTACIÓN DEL MÓDULO
+  3. HERO 
 ====================================================== */}
       <section className="relative overflow-hidden border-b border-white/10">
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-600/10 blur-[120px]" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20 lg:py-28">
-          <div className="mb-6 inline-flex rounded-full border border-blue-400/20 bg-blue-400/5 px-4 py-2 text-xs tracking-widest text-blue-300">
+        <div className="relative mx-auto max-w-8xl px-6 py-20 lg:py-6">
+          <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-blue-300 underline decoration-blue-400/60 underline-offset-4">
             MÓDULO 01 · FUNDAMENTOS DE LA GRAVEDAD
           </div>
-          <h1 className="max-w-4xl text-5xl font-bold leading-tight tracking-tight md:text-7xl">
-            Todo en el universo
-            <br />
+          <h1 className="mx-auto max-w-5xl text-center text-5xl font-bold leading-tight tracking-tight md:text-7xl">
+            Todo en el universo{" "}
             <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
-              se atrae.
+              se atrae
             </span>
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-slate-400">
+          <p className="mx-auto mt-8 max-w-3xl  text-center text-base leading-8 text-slate-400 sm:text-lg">
             Descubre la fuerza invisible que mantiene los planetas en
             órbita, hace caer los objetos y conecta todos los cuerpos
             del universo.
           </p>
-
-          <a
-            href="#simulador"
-            className="mt-9 inline-flex items-center gap-3 rounded-xl bg-blue-500 px-6 py-3 font-semibold transition hover:bg-blue-400"
-          >
+          <a href="#simulador" className="mx-auto mt-9 flex w-fit items-center gap-3 rounded-xl bg-blue-500 px-6 py-3 font-semibold transition hover:bg-blue-400">
             Experimentar con la gravedad
             <span>↓</span>
           </a>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-2 lg:items-center">
-        <div>
-          <p className="mb-4 text-xs font-bold tracking-widest text-blue-400">
-            01 · EL CONCEPTO
-          </p>
-          <h2 className="text-3xl font-bold leading-tight md:text-4xl">
-            ¿Qué es la gravedad?
-          </h2>
-          <p className="mt-6 leading-8 text-slate-400">
-            La gravedad es una fuerza de atracción que existe entre
-            todos los objetos que tienen masa. No importa si hablamos
-            de una pequeña piedra, un planeta o una estrella: todos
-            los cuerpos se atraen entre sí.
-          </p>
-          <p className="mt-4 leading-8 text-slate-400">
-            Cuanta más masa tienen dos objetos, mayor es la fuerza
-            con la que se atraen. Sin embargo, cuanto mayor es la
-            distancia que los separa, menor es esa fuerza.
-          </p>
-          <div className="mt-8 rounded-2xl border border-blue-400/20 bg-blue-400/5 p-6">
-            <p className="font-semibold text-blue-300">
-              ¿Sabías que...?
-            </p>
-            <p className="mt-2 text-sm leading-7 text-slate-400">
-              Tú también ejerces una fuerza gravitatoria sobre la
-              Tierra. Sin embargo, debido a tu pequeña masa en
-              comparación con la del planeta, el efecto resulta
-              prácticamente imperceptible.
-            </p>
-          </div>
-        </div>
+<section className="mx-auto max-w-7xl px-6 py-6">
+    <div className="mb-6 flex items-center justify-center gap-4">
+      <span className="h-px w-10 bg-gradient-to-r from-transparent to-blue-400/50" />
+      <h2 className="flex items-center gap-2.5 text-base font-semibold uppercase tracking-[0.28em] text-slate-200">
+        <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text font-mono text-base font-bold text-transparent">
+          01
+        </span>
+        <span className="text-blue-400/60">/</span>
+        <span>El concepto</span>
+      </h2>
+      <span className="h-px w-10 bg-gradient-to-l from-transparent to-blue-400/50" />
+    </div>
+    <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch">
+      <div className="flex h-full flex-col justify-center rounded-3xl border border-white/10 bg-slate-950/40 p-8">
+        <h2 className="text-3xl font-bold leading-tight md:text-3xl">
+          ¿Qué es la gravedad?
+        </h2>
+        <p className="mt-6 leading-8 text-slate-400">
+          La gravedad es una fuerza de atracción que existe entre
+          todos los objetos que tienen masa. No importa si hablamos
+          de una pequeña piedra, un planeta o una estrella: todos
+          los cuerpos se atraen entre sí.
+        </p>
+        <p className="mt-4 leading-8 text-slate-400">
+          Cuanta más masa tienen dos objetos, mayor es la fuerza
+          con la que se atraen. Sin embargo, cuanto mayor es la
+          distancia que los separa, menor es esa fuerza.
+        </p>
+      </div>
 
-        <div className="relative flex min-h-80 items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900 to-[#101a31]">
-          <div className="absolute h-64 w-64 rounded-full border border-blue-400/10" />
-          <div className="absolute h-48 w-48 rounded-full border border-blue-400/20" />
-          <div className="h-32 w-32 rounded-full bg-gradient-to-br from-blue-300 via-blue-600 to-blue-900 shadow-[0_0_80px_rgba(59,130,246,0.4)]" />
-          <div className="absolute right-[20%] top-[25%] h-10 w-10 rounded-full bg-gradient-to-br from-cyan-200 to-cyan-600 shadow-[0_0_35px_rgba(34,211,238,0.6)]" />
-          <span className="absolute bottom-5 text-xs tracking-widest text-slate-500">
-            GRAVITATIONAL ATTRACTION
-          </span>
-        </div>
-      </section>
+    <div className="relative flex h-full min-h-80 items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900 to-[#101a31]">
+      <div className="absolute h-64 w-64 rounded-full border border-blue-400/10" />
+      <div className="absolute h-48 w-48 rounded-full border border-blue-400/20" />
+      <div className="h-32 w-32 rounded-full bg-gradient-to-br from-blue-300 via-blue-600 to-blue-900 shadow-[0_0_80px_rgba(59,130,246,0.4)]" />
+      <div className="absolute right-[20%] top-[25%] h-10 w-10 rounded-full bg-gradient-to-br from-cyan-200 to-cyan-600 shadow-[0_0_35px_rgba(34,211,238,0.6)]" />
+      <span className="absolute bottom-5 text-xs font-bold tracking-widest text-slate-500">
+        GRAVITATIONAL ATTRACTION
+      </span>
+    </div>
+  </div>
+
+  <div className="mt-8 w-full rounded-2xl border border-blue-400/20 bg-blue-400/5 p-6">
+    <p className="font-semibold text-blue-300">
+      ¿Sabías que...?
+    </p>
+    <p className="mt-2 text-sm leading-7 text-slate-400">
+      Tú también ejerces una fuerza gravitatoria sobre la
+      Tierra. Sin embargo, debido a tu pequeña masa en
+      comparación con la del planeta, el efecto resulta
+      prácticamente imperceptible.
+    </p>
+  </div>
+</section>
+
 
       <section className="border-y border-white/10 bg-white/[0.02]">
 
-        <div className="mx-auto max-w-7xl px-6 py-20">
-          <div className="mb-12">
-            <p className="mb-4 text-xs font-bold tracking-widest text-blue-400">
-              02 · LA LEY DE NEWTON
-            </p>
-            <h2 className="text-3xl font-bold md:text-4xl">
+        <div className="mx-auto max-w-7xl px-6 py-6">
+          <div className="mb-6">
+          <div className="mb-6 flex items-center justify-center gap-4">
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-blue-400/50" />
+            <h2 className="flex items-center gap-2.5 text-base font-semibold uppercase tracking-[0.28em] text-slate-200">
+              <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text font-mono text-base font-bold text-transparent">
+                02
+              </span>
+              <span className="text-blue-400/60">/</span>
+              <span>LA LEY DE NEWTON</span>
+            </h2>
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-blue-400/50" />
+          </div>
+            <h2 className="text-3xl font-bold md:text-3xl">
               Una fórmula que explica el universo
             </h2>
 
-            <p className="mt-4 max-w-2xl leading-7 text-slate-400">
+            <p className="mt-4 max-w-5xl leading-7 text-slate-400">
               Isaac Newton describió matemáticamente cómo se atraen
               dos cuerpos mediante una relación entre sus masas y
               la distancia que los separa.
             </p>
           </div>
 
-          <div className="rounded-3xl border border-blue-400/20 bg-gradient-to-br from-blue-500/10 to-violet-500/5 p-8 text-center md:p-14">
-            <p className="mb-5 text-xs tracking-widest text-blue-300">
+          <div className="rounded-3xl border border-blue-400/20 bg-gradient-to-br from-blue-500/10 to-violet-500/5 p-8 text-center md:p-10">
+            <p className="mb-5 font-bold text-xs tracking-widest text-blue-400">
               LEY DE GRAVITACIÓN UNIVERSAL
             </p>
             <div className="text-5xl font-bold tracking-tight md:text-7xl">
@@ -255,15 +266,23 @@ export default function LearnPage() {
 {/* ======================================================
   4. SIMULADOR INTERACTIVO DE GRAVEDAD
 ====================================================== */}
-      <section id="simulador" className="mx-auto max-w-7xl px-6 py-20">
-        <div className="mb-12">
-          <p className="mb-4 text-xs font-bold tracking-widest text-cyan-400">
-            03 · EXPERIMENTA
-          </p>
-          <h2 className="text-3xl font-bold md:text-4xl">
+      <section id="simulador" className="mx-auto max-w-7xl px-6 py-6">
+        <div className="mb-8">
+        <div className="mb-6 flex items-center justify-center gap-4">
+          <span className="h-px w-10 bg-gradient-to-r from-transparent to-blue-400/50" />
+          <h2 className="flex items-center gap-2.5 text-base font-semibold uppercase tracking-[0.28em] text-slate-200">
+            <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text font-mono text-base font-bold text-transparent">
+              03
+            </span>
+            <span className="text-blue-400/60">/</span>
+            <span>EXPERIMENTA</span>
+          </h2>
+          <span className="h-px w-10 bg-gradient-to-l from-transparent to-blue-400/50" />
+        </div>
+          <h2 className="mb-6 flex items-center justify-center gap-4">
             Laboratorio de gravedad
           </h2>
-          <p className="mt-4 max-w-2xl leading-7 text-slate-400">
+          <p className="mt-4 leading-7 text-slate-400 mb-6 flex items-center justify-center gap-4">
             Ahora tienes el control. Modifica las masas y la distancia
             entre dos cuerpos y observa cómo cambia la fuerza
             gravitatoria en tiempo real.
@@ -280,8 +299,7 @@ export default function LearnPage() {
               </h3>
               <button
                 onClick={resetSimulator}
-                className="text-sm text-blue-400 transition hover:text-blue-300"
-              >
+                className="text-sm transition hover:text-blue-300 mb-6 flex w-fit items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/10 px-4 py-2  font-bold uppercase tracking-widest text-blue-400">
                 ↺ Reiniciar
               </button>
             </div>
@@ -471,11 +489,19 @@ export default function LearnPage() {
   6. CONCLUSIONES Y APRENDIZAJE
 ====================================================== */}
       <section className="border-t border-white/10 bg-white/[0.02]">
-        <div className="mx-auto max-w-7xl px-6 py-20">
-          <p className="mb-4 text-xs font-bold tracking-widest text-blue-400">
-            04 · LO QUE HAS APRENDIDO
-          </p>
-          <h2 className="text-3xl font-bold md:text-4xl">
+        <div className="mx-auto max-w-7xl px-6 py-6">
+          <div className="mb-6 flex items-center justify-center gap-4">
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-blue-400/50" />
+            <h2 className="flex items-center gap-2.5 text-base font-semibold uppercase tracking-[0.28em] text-slate-200">
+              <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text font-mono text-base font-bold text-transparent">
+                04
+              </span>
+              <span className="text-blue-400/60">/</span>
+              <span>LO QUE HAS APRENDIDO</span>
+            </h2>
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-blue-400/50" />
+          </div>
+          <h2 className="mb-6 flex items-center justify-center gap-4">
             Tres ideas fundamentales
           </h2>
 
@@ -528,7 +554,7 @@ export default function LearnPage() {
             <h3 className="mt-4 text-2xl font-bold">
               El fascinante problema de los tres cuerpos
             </h3>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-slate-400">
+            <p className="mt-4 max-w text-sm leading-7 text-slate-400">
               Ahora que conoces la gravedad, descubre qué sucede
               cuando tres cuerpos interactúan simultáneamente.
             </p>
