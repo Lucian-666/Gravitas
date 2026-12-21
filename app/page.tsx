@@ -59,7 +59,7 @@ export default function Home() {
         />
       </div>
 {/* ======================================================
-  5. BARRA DE NAVEGACIÓN
+  5. HEADER
 ====================================================== */}
       <header className="relative z-10 border-b border-white/10">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1 lg:px-10">
@@ -78,20 +78,13 @@ export default function Home() {
             </span>
           </Link>
           <div className="hidden items-center gap-8 text-sm text-slate-400 md:flex">
-            <Link href="/learn" className="transition hover:text-white">
-              Aprende
-            </Link>
-            <Link href="/solutions" className="transition hover:text-white">
-              Explora
-            </Link>
-          </div>
-          <div className="rounded-full border border-emerald-400/20 bg-emerald-400/5 px-4 py-2 text-xs text-emerald-300">
-            ● Laboratorio interactivo
+            <Link href="/learn" className="transition hover:text-white">Aprende</Link>
+            <Link href="/solutions" className="transition hover:text-white">Explora</Link>
           </div>
         </nav>
       </header>
 {/* ======================================================
-  6. SECCIÓN HERO (PRESENTACIÓN PRINCIPAL)
+  6. HERO
 ====================================================== */}
       <section className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-16 pt-20 text-center lg:px-10">
         <div className="mx-auto w-full">
@@ -110,17 +103,21 @@ export default function Home() {
 {/* ======================================================
   7. SECCIÓN DE MÓDULOS PRINCIPALES
 ====================================================== */}
-      <section className="relative z-10 mx-auto max-w-7xl px-6 pb-24 lg:px-10">
-        <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-blue-400">
-              ELIGE TU EXPERIENCIA
-            </p>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Explora Gravitas
+      <section className="relative z-10 mx-auto max-w-7xl px-6 pb-10 lg:px-10">
+        <div className="mb-10 flex w-full flex-col items-center gap-4 px-6 text-center">
+          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-400">
+            ELIGE TU EXPERIENCIA
+          </p>
+
+          <div className="flex w-full items-center justify-center gap-4">
+            <span className="h-px flex-1 max-w-40 bg-gradient-to-r from-transparent to-blue-400/50" />
+            <h2 className="flex items-center gap-2.5 text-xl font-semibold uppercase tracking-[0.28em] text-slate-200 md:text-2xl">
+              <span>Explora Gravitas</span>
             </h2>
+            <span className="h-px flex-1 max-w-40 bg-gradient-to-l from-transparent to-blue-400/50" />
           </div>
-          <p className="max-w-md text-sm leading-6 text-slate-500">
+
+          <p className="w-full text-base leading-7 text-slate-400 md:text-lg">
             Dos formas de descubrir cómo las fuerzas gravitatorias dan forma
             al universo.
           </p>
@@ -148,7 +145,7 @@ export default function Home() {
                     <div className="absolute right-[17%] bottom-[22%] h-1.5 w-1.5 rounded-full bg-white/60" />
                     {/* Identificador visual del módulo */}
                     <span className="absolute bottom-4 left-5 text-xs tracking-widest text-blue-300/70">
-                      GRAVITATIONAL FORCE
+                    FUERZA GRAVITATORIA
                     </span>
                   </>
                 ) : (
@@ -163,7 +160,7 @@ export default function Home() {
                     <div className="absolute bottom-[26%] right-[27%] h-3 w-3 rounded-full bg-blue-400 shadow-[0_0_25px_rgba(96,165,250,0.8)]" />
                     {/* Identificador visual del módulo */}
                     <span className="absolute bottom-4 left-5 text-xs tracking-widest text-violet-300/70">
-                      THREE BODY SYSTEM
+                      SISTEMA DE TRES CUERPOS
                     </span>
                   </>
                 )}
@@ -178,7 +175,7 @@ export default function Home() {
                 </span>
               </div>
 
-              <h3 className="text-2xl font-bold sm:text-3xl">
+              <h3 className="text-2xl font-bold sm:text-3xl mb-6 flex items-center justify-center gap-4">
                 {section.title}
               </h3>
               <p className="mt-2 text-sm font-medium text-slate-300">
